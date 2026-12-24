@@ -4,6 +4,7 @@ This file contains methods to generate images from features and save them to an 
 
 from diffusers import StableDiffusionPipeline
 import os
+import torch
 
 NEGATIVE_PROMPT = "humans, shapes, letters, low quality, blurry, painting frame"
 
@@ -13,7 +14,8 @@ def load_default_pipe() -> StableDiffusionPipeline:
     @return: the default Stable Diffusion Pipeline with image checker disabled
     """
     pipe = StableDiffusionPipeline.from_pretrained("CompVis/stable-diffusion-v1-4", safety_checker=None)
-    pipe.to("cuda")
+    device = "cuda" if torch.cuda.is_available() else "cpu"
+    pipe.to(device)
     return pipe
 
 def features_to_prompts(features: dict) -> list[str]:

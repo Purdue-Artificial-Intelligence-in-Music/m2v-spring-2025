@@ -6,6 +6,9 @@ TODO 0: Add imports for the existing code
 TODO 1: Implement segmentation, adapt code to use it (i.e., create video prompt per music segment)
 """
 
+import torch
+from diffusers import MotionAdapter, AnimateDiffPipeline, DDIMScheduler
+
 SCHEDULER_PARAMS = {
     "clip_sample": False, # Having this as True can make video become very fuzzy
     "timestep_spacing": "linspace", # "linspace", "log?"
